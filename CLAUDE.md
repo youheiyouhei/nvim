@@ -17,7 +17,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### LSPとツール管理
 ```bash
 nvim +Mason +qall               # LSPサーバー管理UIを開く
-nvim +TSUpdate +qall            # Treesitterパーサーの更新
 ```
 
 ### フォーマット

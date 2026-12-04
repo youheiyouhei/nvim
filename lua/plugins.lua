@@ -1,15 +1,5 @@
 vim.loader.enable()
 
--- TSUpdate on install/update
-vim.api.nvim_create_autocmd("User", {
-  pattern = "PackChanged",
-  callback = function(ev)
-    if ev.data.name == "nvim-treesitter" and ev.data.kind ~= "delete" then
-      vim.cmd("TSUpdate")
-    end
-  end,
-})
-
 -- プラグイン定義（依存プラグインを先に記述）
 vim.pack.add({
   "https://github.com/folke/tokyonight.nvim",
@@ -19,7 +9,7 @@ vim.pack.add({
   "https://github.com/williamboman/mason.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/nvim-lua/plenary.nvim",
-  "https://github.com/tamago324/lir.nvim", "https://github.com/nvim-treesitter/nvim-treesitter",
+  "https://github.com/tamago324/lir.nvim",
   "https://github.com/github/copilot.vim",
   "https://github.com/kosayoda/nvim-lightbulb",
   "https://github.com/folke/snacks.nvim",
@@ -99,13 +89,6 @@ require("lir").setup({
 vim.keymap.set("n", "<C-n>", function()
   require("lir.float").toggle()
 end)
-
--- nvim-treesitter
-require("nvim-treesitter").setup({
-  ensure_installed = { "go", "lua", "gomod", "markdown", "markdown_inline", "sql", "typescript", "vue", "json", "javascript", "kotlin", "php" },
-  sync_install = false,
-  auto_install = true,
-})
 
 -- nvim-lightbulb
 require("nvim-lightbulb").setup({
