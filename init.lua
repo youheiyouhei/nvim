@@ -55,8 +55,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     -- キーマッピング
-    local opts = { noremap = true, silent = true, buffer = bufnr }
-    vim.keymap.set("n", "<leader>gD", vim.lsp.buf.declaration, opts)
+    local opts = { silent = true, buffer = bufnr }
     vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, opts)
     vim.keymap.set("n", "<leader>gi", vim.lsp.buf.implementation, opts)
     vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, opts)
