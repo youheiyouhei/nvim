@@ -20,15 +20,6 @@ vim.pack.add({
 -- Colorscheme
 vim.cmd.colorscheme("tokyonight")
 
--- nvim-web-devicons
-require("nvim-web-devicons").set_icon({
-  lir_folder_icon = {
-    icon = "",
-    color = "#7ebae4",
-    name = "LirFolderNode",
-  },
-})
-
 -- nvim-autopairs
 require("nvim-autopairs").setup({})
 

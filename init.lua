@@ -11,9 +11,7 @@ vim.keymap.set("n", "<leader>r", function()
 end)
 
 -- LSP有効化（設定は lsp/ ディレクトリ）
-vim.lsp.enable("ts_ls")
 vim.lsp.enable("kotlin_lsp")
-vim.lsp.enable("intelephense")
 
 -- kotlin-lsp: 外部ライブラリ(jar/jrt)へのdefinitionジャンプを復元
 -- (参考: https://github.com/Kotlin/kotlin-lsp/issues/44)
@@ -60,7 +58,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local opts = { noremap = true, silent = true, buffer = bufnr }
     vim.keymap.set("n", "<leader>gD", vim.lsp.buf.declaration, opts)
     vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, opts)
-    vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
     vim.keymap.set("n", "<leader>gi", vim.lsp.buf.implementation, opts)
     vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, opts)
     vim.keymap.set("n", "<leader>D", vim.lsp.buf.type_definition, opts)
