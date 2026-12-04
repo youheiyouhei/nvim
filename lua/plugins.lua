@@ -12,7 +12,6 @@ vim.pack.add({
   "https://github.com/tamago324/lir.nvim",
   "https://github.com/github/copilot.vim",
   "https://github.com/kosayoda/nvim-lightbulb",
-  "https://github.com/folke/snacks.nvim",
   "https://github.com/coder/claudecode.nvim",
   "https://github.com/MeanderingProgrammer/render-markdown.nvim",
 })

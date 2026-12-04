@@ -58,10 +58,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local opts = { silent = true, buffer = bufnr }
     vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, opts)
     vim.keymap.set("n", "<leader>gi", vim.lsp.buf.implementation, opts)
-    vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, opts)
     vim.keymap.set("n", "<leader>D", vim.lsp.buf.type_definition, opts)
     vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
-    vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
     vim.keymap.set("n", "<leader>f", vim.lsp.buf.format, opts)
     vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts)
   end,
@@ -84,7 +82,7 @@ vim.opt.completeopt = "menu,menuone,noselect"
 vim.opt.autocomplete = true
 
 -- Claude Code
-vim.keymap.set("n", "<leader>cc", "<cmd>ClaudeCode<CR>", { desc = "Toggle Claude Code" })
+vim.keymap.set("n", "<leader>C", "<cmd>ClaudeCode<CR>", { desc = "Toggle Claude Code" })
 vim.keymap.set("v", "<leader>cs", "<cmd>ClaudeCodeSend<CR>", { desc = "Send to Claude" })
 vim.keymap.set("n", "<leader>cca", "<cmd>ClaudeCodeDiffAccept<CR>", { desc = "Accept Claude diff" })
 vim.keymap.set("n", "<leader>ccd", "<cmd>ClaudeCodeDiffDeny<CR>", { desc = "Deny Claude diff" })
