@@ -19,11 +19,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 nvim +Mason +qall               # LSPサーバー管理UIを開く
 ```
 
-### フォーマット
-```bash
-stylua lua/                     # Luaファイルのフォーマット
-```
-
 ## アーキテクチャ
 
 ### ファイル構造
@@ -52,4 +47,4 @@ stylua lua/                     # Luaファイルのフォーマット
 - リーダーキー: スペースキー
 - 自動保存: 有効（autocmd: FocusLost/BufLeave）
 - 自動フォーマット: ファイル保存時に実行（LSP）
-- インデント: 2スペース（stylua.toml設定）
+- インデント: 2スペース（`lua/base.lua`）
