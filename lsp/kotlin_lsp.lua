@@ -1,5 +1,5 @@
 return {
-  cmd = { "kotlin-lsp", "--stdio" },
+  cmd = { "intellij-server", "--stdio" },
   filetypes = { "kotlin" },
   root_markers = {
     "settings.gradle.kts",
