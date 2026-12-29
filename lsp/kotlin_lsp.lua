@@ -9,5 +9,5 @@ return {
     "pom.xml",
     "workspace.json",
   },
-  single_file_support = false,
+  workspace_required = true,
 }
