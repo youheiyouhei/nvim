@@ -8,8 +8,7 @@ vim.pack.add({
   "https://github.com/windwp/nvim-autopairs",
   "https://github.com/williamboman/mason.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
-  "https://github.com/nvim-lua/plenary.nvim",
-  "https://github.com/tamago324/lir.nvim",
+  "https://github.com/stevearc/oil.nvim",
   "https://github.com/github/copilot.vim",
   "https://github.com/kosayoda/nvim-lightbulb",
   "https://github.com/coder/claudecode.nvim",
@@ -28,57 +27,31 @@ require("mason").setup()
 -- gitsigns
 require("gitsigns").setup()
 
--- lir.nvim
-local actions = require("lir.actions")
-local mark_actions = require("lir.mark.actions")
-local clipboard_actions = require("lir.clipboard.actions")
-
-require("lir").setup({
-  show_hidden_files = false,
-  devicons = { enable = false },
-  mappings = {
-    ["l"] = actions.edit,
-    ["<C-s>"] = actions.split,
-    ["<C-v>"] = actions.vsplit,
-    ["<C-t>"] = actions.tabedit,
-    ["h"] = actions.up,
-    ["q"] = actions.quit,
-    ["K"] = actions.mkdir,
-    ["N"] = actions.newfile,
-    ["R"] = actions.rename,
-    ["@"] = actions.cd,
-    ["Y"] = actions.yank_path,
-    ["."] = actions.toggle_show_hidden,
-    ["D"] = actions.delete,
-    ["J"] = function()
-      mark_actions.toggle_mark()
-      vim.cmd("normal! j")
-    end,
-    ["C"] = clipboard_actions.copy,
-    ["X"] = clipboard_actions.cut,
-    ["P"] = clipboard_actions.paste,
+-- oil.nvim
+require("oil").setup({
+  delete_to_trash = true,
+  win_options = { cursorline = true },
+  float = { border = "rounded", max_width = 0.7, max_height = 0.6 },
+  confirmation = { border = "rounded" },
+  keymaps = {
+    ["l"] = { "actions.select", mode = "n" },
+    ["h"] = { "actions.parent", mode = "n" },
+    ["q"] = { "actions.close", mode = "n" },
+    ["<C-s>"] = { "actions.select", opts = { horizontal = true } },
+    ["<C-v>"] = { "actions.select", opts = { vertical = true } },
+    ["<C-t>"] = { "actions.select", opts = { tab = true } },
+    ["."] = { "actions.toggle_hidden", mode = "n" },
+    ["@"] = { "actions.cd", mode = "n" },
+    ["Y"] = { "actions.yank_entry", mode = "n" },
+    -- ウィンドウ移動のキーと衝突するため無効化
+    ["<C-h>"] = false,
+    ["<C-l>"] = false,
   },
-  float = {
-    winblend = 0,
-    curdir_window = {
-      enable = false,
-      highlight_dirname = false,
-    },
-  },
-  hide_cursor = true,
-  on_init = function()
-    vim.api.nvim_buf_set_keymap(
-      0, "x", "J",
-      ':<C-u>lua require"lir.mark.actions".toggle_mark("v")<CR>',
-      { noremap = true, silent = true }
-    )
-    vim.api.nvim_echo({ { vim.fn.expand("%:p"), "Normal" } }, false, {})
-  end,
 })
 
 vim.keymap.set("n", "<C-n>", function()
-  require("lir.float").toggle()
-end)
+  require("oil").toggle_float()
+end, { desc = "Toggle file explorer" })
 
 -- nvim-lightbulb
 require("nvim-lightbulb").setup({
