@@ -39,6 +39,7 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
 })
 
 -- LspAttach: 補完・フォーマット・キーマッピング
+local format_group = vim.api.nvim_create_augroup("lsp_format_on_save", { clear = true })
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local bufnr = args.buf
@@ -46,7 +47,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     -- フォーマット on save
     if client:supports_method("textDocument/formatting") then
+      -- LspAttachは:eなどで再発火するので、登録し直して重複を防ぐ
+      vim.api.nvim_clear_autocmds({ group = format_group, buffer = bufnr })
       vim.api.nvim_create_autocmd("BufWritePre", {
+        group = format_group,
         buffer = bufnr,
         callback = function()
           vim.lsp.buf.format({ bufnr = bufnr })

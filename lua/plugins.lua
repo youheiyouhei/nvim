@@ -6,7 +6,7 @@ vim.pack.add({
   "https://github.com/nvim-tree/nvim-web-devicons",
   "https://github.com/ibhagwan/fzf-lua",
   "https://github.com/windwp/nvim-autopairs",
-  "https://github.com/williamboman/mason.nvim",
+  "https://github.com/mason-org/mason.nvim",
   "https://github.com/lewis6991/gitsigns.nvim",
   "https://github.com/nvim-lua/plenary.nvim",
   "https://github.com/tamago324/lir.nvim",
