@@ -78,7 +78,6 @@ vim.api.nvim_create_autocmd({ "FocusLost", "BufLeave" }, {
 
 vim.opt.completeopt = "menu,menuone,noselect"
 vim.opt.autocomplete = true
-vim.opt.complete:prepend("o") -- LSPの候補(omnifunc)も自動補完に出す
 
 -- Claude Code
 vim.keymap.set("n", "<leader>C", "<cmd>ClaudeCode<CR>", { desc = "Toggle Claude Code" })
