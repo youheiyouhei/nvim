@@ -58,14 +58,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
       })
     end
 
-    -- キーマッピング
-    local opts = { silent = true, buffer = bufnr }
-    vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, opts)
-    vim.keymap.set("n", "<leader>gi", vim.lsp.buf.implementation, opts)
-    vim.keymap.set("n", "<leader>D", vim.lsp.buf.type_definition, opts)
-    vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
-    vim.keymap.set("n", "<leader>f", vim.lsp.buf.format, opts)
-    vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts)
+    -- キーマッピング（定義ジャンプ<C-]>やgri, grt, grn, graなどは標準のものを使う。:h lsp-defaults）
+    vim.keymap.set("n", "<leader>f", vim.lsp.buf.format, { silent = true, buffer = bufnr })
   end,
 })
 
@@ -84,6 +78,7 @@ vim.api.nvim_create_autocmd({ "FocusLost", "BufLeave" }, {
 
 vim.opt.completeopt = "menu,menuone,noselect"
 vim.opt.autocomplete = true
+vim.opt.complete:prepend("o") -- LSPの候補(omnifunc)も自動補完に出す
 
 -- Claude Code
 vim.keymap.set("n", "<leader>C", "<cmd>ClaudeCode<CR>", { desc = "Toggle Claude Code" })
